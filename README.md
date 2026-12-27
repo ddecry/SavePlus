@@ -12,7 +12,9 @@ Free and open source, for Windows, macOS and Linux.
 [![Tests](https://img.shields.io/github/actions/workflow/status/ddecry/SavePlus/ci.yml?label=tests)](https://github.com/ddecry/SavePlus/actions/workflows/ci.yml)
 [![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-blue)](LICENSE)
 
-[Download](#download) · [Features](#features) · [Security and privacy](#security-and-privacy) · [Contributing](docs/CONTRIBUTING.md) · [Português](docs/README.pt-BR.md)
+**English** · [Português (Brasil)](docs/README.pt-BR.md)
+
+[Download](#download) · [Features](#features) · [Security and privacy](#security-and-privacy) · [Contributing](docs/CONTRIBUTING.md)
 
 </div>
 
