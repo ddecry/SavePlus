@@ -20,7 +20,7 @@ Only the latest version gets fixes. This is a small project, so there is no prom
 | Damaged backups | Each `.zip` is read again and checked after it is written. |
 | Secrets on disk | The optional SteamGridDB key is kept in the macOS Keychain or the Windows Credential Manager. On Linux it is a file only your user can read. |
 
-Connections use HTTPS. Dependencies are pinned in `Cargo.lock` and checked against known vulnerabilities on every change.
+Connections use HTTPS. Dependencies are pinned in `Cargo.lock` and checked against known vulnerabilities on every change. Alerts that have no available fix yet are listed, with the reason, in [`.cargo/audit.toml`](../.cargo/audit.toml).
 
 ## What it does not do
 
