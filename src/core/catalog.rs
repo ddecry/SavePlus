@@ -1,14 +1,13 @@
 //! Jogos conhecidos da Steam, com a popularidade e os endereços das capas. Gerado por `scripts/build_catalog.py`.
 
 use std::collections::HashMap;
-use std::io::Read;
 
 use serde::Deserialize;
 
 use crate::database::chave;
 use crate::covers::Enderecos;
 
-static DADOS: &[u8] = include_bytes!("../../assets/data/catalog.json.gz");
+static DADOS: &str = include_str!(concat!(env!("OUT_DIR"), "/catalog.json"));
 
 #[derive(Deserialize)]
 struct Arquivo {
@@ -35,11 +34,7 @@ pub struct Catalogo {
 
 impl Catalogo {
     pub fn embutido() -> Self {
-        let mut texto = String::new();
-        flate2::read::GzDecoder::new(DADOS)
-            .read_to_string(&mut texto)
-            .expect("o catálogo embutido é gerado junto com o programa");
-        let arquivo: Arquivo = serde_json::from_str(&texto).expect("o catálogo embutido é gerado junto com o programa");
+        let arquivo: Arquivo = serde_json::from_str(DADOS).expect("o catálogo embutido é gerado junto com o programa");
         let texto = |t: String| (!t.is_empty()).then_some(t);
         let jogos: Vec<Ficha> = arquivo
             .jogos

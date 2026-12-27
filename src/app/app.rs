@@ -2726,12 +2726,7 @@ impl App {
             }
             Acao::Relatar(assunto) => self.executar(Acao::AbrirSite(saveplus_core::bug_report::endereco(assunto))),
             Acao::AbrirSite(endereco) => {
-                let (programa, antes): (_, &[&str]) = match std::env::consts::OS {
-                    "windows" => ("rundll32", &["url.dll,FileProtocolHandler"]),
-                    "macos" => ("open", &[]),
-                    _ => ("xdg-open", &[]),
-                };
-                if std::process::Command::new(programa).args(antes).arg(&endereco).spawn().is_err() {
+                if saveplus_core::launcher::abrir_endereco(&endereco).is_err() {
                     self.recado(Err(t!("Não consegui abrir o navegador. Abra {0}", endereco)));
                 }
             }

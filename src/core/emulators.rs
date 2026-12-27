@@ -6,32 +6,15 @@
 use std::collections::BTreeMap;
 use std::io::Read;
 use std::path::{Path, PathBuf};
-use std::sync::LazyLock;
 
 use crate::database::{Base, chave};
 use crate::paths::Ambiente;
 use crate::processes;
 
 /// Jogos de Switch: número, nome, número na Steam e lugar da capa no GameTDB.
-static SWITCH: &[u8] = include_bytes!("../../assets/data/switch.txt.gz");
+static NOMES: &str = include_str!(concat!(env!("OUT_DIR"), "/switch.txt"));
 /// Jogos de Wii: 4 caracteres do código de disco, nome e lugar da capa no GameTDB.
-static WII: &[u8] = include_bytes!("../../assets/data/wii.txt.gz");
-
-static NOMES: LazyLock<String> = LazyLock::new(|| {
-    let mut texto = String::new();
-    flate2::read::GzDecoder::new(SWITCH)
-        .read_to_string(&mut texto)
-        .expect("a lista embutida é gerada junto com o programa");
-    texto
-});
-
-static NOMES_WII: LazyLock<String> = LazyLock::new(|| {
-    let mut texto = String::new();
-    flate2::read::GzDecoder::new(WII)
-        .read_to_string(&mut texto)
-        .expect("a lista embutida é gerada junto com o programa");
-    texto
-});
+static NOMES_WII: &str = include_str!(concat!(env!("OUT_DIR"), "/wii.txt"));
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 enum Formato {

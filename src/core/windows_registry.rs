@@ -5,22 +5,17 @@
 //! mas nada é lido nem gravado no sistema.
 
 use std::collections::{BTreeMap, HashMap};
-use std::io::Read;
 use std::sync::LazyLock;
 
 use serde::{Deserialize, Serialize};
 
 use crate::database::chave;
 
-static REGISTROS: &[u8] = include_bytes!("../../assets/data/registry-keys.txt.gz");
+static REGISTROS: &str = include_str!(concat!(env!("OUT_DIR"), "/registry-keys.txt"));
 
 static MAPA: LazyLock<HashMap<String, Vec<String>>> = LazyLock::new(|| {
-    let mut texto = String::new();
-    flate2::read::GzDecoder::new(REGISTROS)
-        .read_to_string(&mut texto)
-        .expect("a lista embutida de registros é gerada junto com o programa");
     let mut mapa: HashMap<String, Vec<String>> = HashMap::new();
-    for linha in texto.lines() {
+    for linha in REGISTROS.lines() {
         let mut partes = linha.split('|');
         let Some(nome) = partes.next() else { continue };
         let chaves: Vec<String> = partes.filter(|p| !p.is_empty()).map(String::from).collect();

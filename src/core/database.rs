@@ -2,7 +2,6 @@
 
 use std::borrow::Cow;
 use std::collections::{HashMap, HashSet};
-use std::io::Read;
 
 use serde::Deserialize;
 
@@ -11,7 +10,7 @@ static NA_CONTA: &str = include_str!("../../assets/data/online-only.txt");
 static LOJAS: &str = include_str!("../../assets/data/store-covers.txt");
 static CONSOLES: &str = include_str!("../../assets/data/console-covers.txt");
 
-static DADOS: &[u8] = include_bytes!("../../assets/data/saves.json.gz");
+static DADOS: &str = include_str!(concat!(env!("OUT_DIR"), "/saves.json"));
 
 /// Nome, id da Steam, pastas de instalação, saves no Windows, uso do Registro, saves no Mac e lojas com o save na nuvem.
 #[derive(Deserialize)]
@@ -113,12 +112,7 @@ pub fn chave(nome: &str) -> String {
 
 impl Base {
     pub fn embutida() -> Self {
-        let mut texto = String::new();
-        flate2::read::GzDecoder::new(DADOS)
-            .read_to_string(&mut texto)
-            .expect("a base embutida é gerada junto com o programa");
-        // A base dura o tempo todo do app, então os textos dela podem apontar direto para este.
-        let texto: &'static str = Box::leak(texto.into_boxed_str());
+        let texto: &'static str = DADOS;
         let linhas_de = |t: &'static str| t.lines().filter(|l| !l.is_empty() && !l.starts_with('#'));
         let na_conta: HashSet<&str> = linhas_de(NA_CONTA).collect();
         let lojas: HashMap<&str, &'static str> = linhas_de(LOJAS).filter_map(|l| l.split_once(" | ")).collect();

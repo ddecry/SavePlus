@@ -62,24 +62,39 @@ fn unico_programa(pasta: &Path) -> Option<PathBuf> {
     programas.next().filter(|_| programas.next().is_none())
 }
 
-pub fn abrir(jeito: &Jeito) -> std::io::Result<()> {
-    let mut comando = match jeito {
-        Jeito::Loja(endereco) => {
-            let mut c = Command::new(match std::env::consts::OS {
-                "windows" => "rundll32",
-                "macos" => "open",
-                _ => "xdg-open",
-            });
-            if cfg!(windows) {
-                c.arg("url.dll,FileProtocolHandler");
-            }
-            c.arg(endereco);
-            c
+/// Abre um endereço (`https://`, `steam://`, etc.) usando a API nativa do sistema.
+pub fn abrir_endereco(endereco: &str) -> std::io::Result<()> {
+    #[cfg(windows)]
+    {
+        use std::os::windows::ffi::OsStrExt;
+        use std::ptr::null_mut;
+        use windows_sys::Win32::UI::Shell::ShellExecuteW;
+        use windows_sys::Win32::UI::WindowsAndMessaging::SW_SHOWNORMAL;
+
+        let wide = |s: &str| std::ffi::OsStr::new(s).encode_wide().chain(Some(0)).collect::<Vec<u16>>();
+        let op = wide("open");
+        let alvo = wide(endereco);
+        let res = unsafe { ShellExecuteW(null_mut(), op.as_ptr(), alvo.as_ptr(), null_mut(), null_mut(), SW_SHOWNORMAL) };
+        if (res as isize) > 32 {
+            Ok(())
+        } else {
+            Err(std::io::Error::last_os_error())
         }
+    }
+    #[cfg(not(windows))]
+    {
+        let programa = if cfg!(target_os = "macos") { "open" } else { "xdg-open" };
+        Command::new(programa).arg(endereco).spawn().map(drop)
+    }
+}
+
+pub fn abrir(jeito: &Jeito) -> std::io::Result<()> {
+    match jeito {
+        Jeito::Loja(endereco) => abrir_endereco(endereco),
         Jeito::Programa(p) => {
             // No Mac, o programa fica dentro do `.app`, e é o `.app` que se abre.
             let app = p.ancestors().find(|a| a.extension().is_some_and(|e| e == "app"));
-            if let (Some(app), true) = (app, cfg!(target_os = "macos")) {
+            let mut comando = if let (Some(app), true) = (app, cfg!(target_os = "macos")) {
                 let mut c = Command::new("open");
                 c.arg(app);
                 c
@@ -88,8 +103,8 @@ pub fn abrir(jeito: &Jeito) -> std::io::Result<()> {
                 // Muitos jogos procuram os arquivos deles a partir da pasta em que foram abertos.
                 c.current_dir(p.parent().unwrap_or(Path::new(".")));
                 c
-            }
+            };
+            comando.spawn().map(drop)
         }
-    };
-    comando.spawn().map(drop)
+    }
 }
