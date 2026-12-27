@@ -26,7 +26,7 @@ https://github.com/user-attachments/assets/4ddacd2f-f610-48d0-83dc-3c6a18daad34
 | **macOS** 11 ou mais novo, chip Apple e Intel | [SavePlus-macOS.zip](https://github.com/ddecry/SavePlus/releases/download/v0.0.1/SavePlus-macOS.zip) | Extraia e arraste `SavePlus.app` para Aplicativos |
 | **Linux** x86-64, glibc 2.35 ou mais nova, OpenSSL 3 | [SavePlus-Linux.zip](https://github.com/ddecry/SavePlus/releases/download/v0.0.1/SavePlus-Linux.zip) | Extraia e abra o `SavePlus` |
 
-Só precisa baixar uma vez: o app se atualiza sozinho. As somas e assinaturas `.minisig` estão na [página da versão](https://github.com/ddecry/SavePlus/releases/tag/v0.0.1).
+Só precisa baixar uma vez: o app se atualiza sozinho. A [página da versão](https://github.com/ddecry/SavePlus/releases/tag/v0.0.1) mostra o SHA-256 de cada arquivo, e as assinaturas ficam em [`signatures/`](../signatures).
 
 > [!NOTE]
 > Esta é a primeira versão pública. Guarde uma cópia dos saves que você não pode perder e, por favor, [conte o que der errado](https://github.com/ddecry/SavePlus/issues/new/choose).
@@ -38,8 +38,8 @@ Só precisa baixar uma vez: o app se atualiza sozinho. As somas e assinaturas `.
 
 O app ainda não tem um certificado pago da Microsoft nem da Apple, então o Windows SmartScreen, filtros heurísticos/de aprendizado de máquina do Windows Defender (como `Wacatac.B!ml`) ou o Gatekeeper do macOS podem sinalizar uma versão recém-publicada como desconhecida.
 
-- **As builds oficiais são compiladas direto deste código público no GitHub Actions** (MSVC nativo no `windows-latest`, universal Apple Silicon + Intel no `macos-latest` e Ubuntu no `ubuntu-22.04`) com `SHA256SUMS.txt`, assinaturas `.minisig` e GitHub Build Provenance Attestation verificáveis.
-- **Windows:** no aviso do SmartScreen, escolha *Mais informações* e *Executar assim mesmo*. Confira o hash SHA-256 em `SHA256SUMS.txt` antes de abrir.
+- **As builds oficiais são compiladas direto deste código público no GitHub Actions** (MSVC nativo no `windows-latest`, universal Apple Silicon + Intel no `macos-latest` e Ubuntu no `ubuntu-22.04`) com assinaturas e GitHub Build Provenance Attestations que você pode conferir.
+- **Windows:** no aviso do SmartScreen, escolha *Mais informações* e *Executar assim mesmo*. Antes disso, confira se o SHA-256 do arquivo é igual ao da página da versão.
 - **macOS:** tente abrir uma vez, vá em *Ajustes do Sistema → Privacidade e Segurança* e escolha *Abrir Mesmo Assim*.
 
 Baixe o SavePlus apenas deste repositório oficial no GitHub. Se preferir não confiar em um arquivo pronto, [compile você mesmo](#como-compilar).

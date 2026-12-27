@@ -52,6 +52,15 @@ fn pacote(programa: &str) -> Vec<u8> {
     zip.finish().unwrap().into_inner()
 }
 
+fn fonte_em(casa: &str) -> Fonte {
+    Fonte {
+        api: format!("{casa}/lista"),
+        arquivos: format!("{casa}/"),
+        assinaturas: format!("{casa}/signatures/"),
+        chave: String::new(),
+    }
+}
+
 struct Mesa {
     pasta: TempDir,
     chaves: KeyPair,
@@ -110,17 +119,17 @@ impl Mesa {
             let item = |n: String| serde_json::json!({ "browser_download_url": format!("{casa}/{n}"), "name": n });
             let release = serde_json::json!({
                 "tag_name": "v2.0.0",
-                "assets": [item(nome.into()), item(format!("{nome}.minisig"))],
+                "assets": [item(nome.into())],
             });
             HashMap::from([
                 ("/lista/latest".to_string(), release.to_string().into_bytes()),
                 ("/lista?per_page=30".to_string(), self.lista(&release).into_bytes()),
                 (format!("/{nome}"), pacote),
-                (format!("/{nome}.minisig"), assinatura),
+                (format!("/signatures/2.0.0/{nome}.minisig"), assinatura),
             ])
         });
         let chave = self.chaves.pk.to_box().unwrap().into_string();
-        Fonte { api: format!("{casa}/lista"), arquivos: format!("{casa}/"), chave }
+        Fonte { chave, ..fonte_em(&casa) }
     }
 }
 
@@ -225,7 +234,7 @@ fn so_aceita_o_pacote_do_autor() {
 fn sem_release_ou_sem_chave_nao_instala() {
     let m = Mesa::nova();
     let vazio = servir(|_| HashMap::new());
-    let fonte = Fonte { api: format!("{vazio}/lista"), arquivos: format!("{vazio}/"), chave: String::new() };
+    let fonte = fonte_em(&vazio);
     assert_eq!(fonte.procurar("1.0.0"), Ok(Achado::NadaPublicado));
 
     let novo = pacote("novo");
@@ -233,6 +242,11 @@ fn sem_release_ou_sem_chave_nao_instala() {
     let mut fonte = m.release(novo.clone(), m.assinar(&novo, &comentario));
     fonte.chave.clear();
     assert_eq!(achar(&fonte, "1.0.0").pacote, None, "só mostra a página");
+
+    // Antes de o autor assinar, também só a página.
+    let mut fonte = m.release(novo.clone(), m.assinar(&novo, &comentario));
+    fonte.assinaturas.push_str("nada/");
+    assert_eq!(achar(&fonte, "1.0.0").pacote, None);
 
     // Um pacote de outro lugar não é baixado.
     let mut fonte = m.release(novo.clone(), m.assinar(&novo, &comentario));

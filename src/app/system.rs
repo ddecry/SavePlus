@@ -26,14 +26,9 @@ pub fn reduz_movimento() -> bool {
 }
 
 /// Devolve ao sistema a memória que o app já soltou.
+/// O Windows já recolhe sozinho o que fica parado.
 #[cfg(windows)]
-pub fn devolver_memoria() {
-    use windows_sys::Win32::System::Threading::{GetCurrentProcess, SetProcessWorkingSetSize};
-    // SAFETY: usize::MAX nos dois limites pede ao Windows para devolver páginas ociosas do processo atual.
-    unsafe {
-        SetProcessWorkingSetSize(GetCurrentProcess(), usize::MAX, usize::MAX);
-    }
-}
+pub fn devolver_memoria() {}
 
 #[cfg(target_os = "macos")]
 pub fn devolver_memoria() {

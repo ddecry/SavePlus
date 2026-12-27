@@ -21,6 +21,7 @@ pub const REPOSITORIO: &str = "ddecry/SavePlus";
 const CHAVE: &str = include_str!("../../assets/update-key.pub");
 /// Mais que isso não é o app.
 const MAIOR_PACOTE: u64 = 100 << 20;
+const MAIOR_ASSINATURA: u64 = 64 << 10;
 
 const SISTEMA: &str = if cfg!(windows) {
     "windows"
@@ -47,6 +48,8 @@ pub struct Fonte {
     pub api: String,
     /// Todo pacote precisa vir daqui.
     pub arquivos: String,
+    /// A assinatura de cada pacote fica no repositório, em `signatures/`, e não na página da versão.
+    pub assinaturas: String,
     pub chave: String,
 }
 
@@ -55,11 +58,12 @@ impl Default for Fonte {
         #[cfg(debug_assertions)]
         if let Ok(casa) = std::env::var("ATUALIZACAO_DE_TESTE") {
             let chave = std::env::var("ATUALIZACAO_CHAVE").unwrap_or_default();
-            return Self { api: format!("{casa}/lista"), arquivos: format!("{casa}/"), chave };
+            return Self { api: format!("{casa}/lista"), arquivos: format!("{casa}/"), assinaturas: format!("{casa}/signatures/"), chave };
         }
         Self {
             api: format!("https://api.github.com/repos/{REPOSITORIO}/releases"),
             arquivos: format!("https://github.com/{REPOSITORIO}/releases/"),
+            assinaturas: format!("https://raw.githubusercontent.com/{REPOSITORIO}/main/signatures/"),
             chave: CHAVE.into(),
         }
     }
@@ -70,8 +74,14 @@ pub struct Nova {
     pub versao: String,
     /// Página da versão, para quando o app não puder trocar sozinho.
     pub pagina: String,
-    /// O pacote deste sistema. A assinatura tem o mesmo endereço, com `.minisig` no fim.
-    pub pacote: Option<String>,
+    /// O pacote deste sistema, quando ele já tem assinatura.
+    pub pacote: Option<Pacote>,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Pacote {
+    pub endereco: String,
+    pub assinatura: Vec<u8>,
 }
 
 #[derive(Debug, PartialEq, Eq)]
@@ -119,6 +129,14 @@ impl Fonte {
             .into()
     }
 
+    fn buscar(&self, endereco: &str, limite: u64) -> Result<Vec<u8>, String> {
+        let mut resposta = self.agente().get(endereco).call().map_err(sem_resposta)?;
+        if resposta.status() != 200 {
+            return Err(sem_resposta(resposta.status()));
+        }
+        resposta.body_mut().with_config().limit(limite).read_to_vec().map_err(sem_resposta)
+    }
+
     /// Pergunta ao GitHub qual é a última versão.
     pub fn procurar(&self, atual: &str) -> Result<Achado, String> {
         #[derive(Deserialize)]
@@ -157,41 +175,35 @@ impl Fonte {
         if !mais_nova(&versao, atual) {
             return Ok(Achado::EmDia);
         }
-        let endereco = |nome: &str| {
-            let arquivo = release.assets.iter().find(|a| a.name == nome)?;
+        let endereco = || {
+            let arquivo = release.assets.iter().find(|a| a.name == ARQUIVO)?;
             let mesmo_lugar = arquivo
                 .browser_download_url
                 .get(..self.arquivos.len())
                 .is_some_and(|prefixo| prefixo.eq_ignore_ascii_case(&self.arquivos));
             mesmo_lugar.then(|| arquivo.browser_download_url.clone())
         };
-        // Sem a assinatura ao lado, não há o que baixar.
-        let pacote = endereco(ARQUIVO).filter(|p| endereco(&format!("{ARQUIVO}.minisig")) == Some(format!("{p}.minisig")));
+        // Sem chave ou sem assinatura, não há o que instalar: o app só mostra a página.
+        let pacote = endereco().filter(|_| !self.chave.trim().is_empty()).and_then(|endereco| {
+            let assinatura = format!("{}{versao}/{ARQUIVO}.minisig", self.assinaturas);
+            Some(Pacote { endereco, assinatura: self.buscar(&assinatura, MAIOR_ASSINATURA).ok()? })
+        });
         let pagina = format!("{}tag/{}", self.arquivos, release.tag_name);
-        Ok(Achado::Nova(Nova { versao, pagina, pacote: pacote.filter(|_| !self.chave.trim().is_empty()) }))
+        Ok(Achado::Nova(Nova { versao, pagina, pacote }))
     }
 
     /// Baixa o pacote, confere e deixa pronto em `pasta`.
     pub fn baixar(&self, nova: &Nova, atual: &str, pasta: &Path) -> Result<(), String> {
-        let endereco = nova.pacote.as_deref().ok_or_else(reprovado)?;
-        let agente = self.agente();
-        let buscar = |endereco: &str, limite: u64| {
-            let mut resposta = agente.get(endereco).call().map_err(sem_resposta)?;
-            if resposta.status() != 200 {
-                return Err(sem_resposta(resposta.status()));
-            }
-            resposta.body_mut().with_config().limit(limite).read_to_vec().map_err(sem_resposta)
-        };
-        let assinatura = buscar(&format!("{endereco}.minisig"), 64 << 10)?;
-        let pacote = buscar(endereco, MAIOR_PACOTE)?;
-        if self.conferir(&pacote, &assinatura, atual).as_ref() != Some(&nova.versao) {
+        let Pacote { endereco, assinatura } = nova.pacote.as_ref().ok_or_else(reprovado)?;
+        let pacote = self.buscar(endereco, MAIOR_PACOTE)?;
+        if self.conferir(&pacote, assinatura, atual).as_ref() != Some(&nova.versao) {
             return Err(reprovado());
         }
         let gravar = || {
             fs::create_dir_all(pasta)?;
             // O pacote entra por último: sem ele, uma gravação pela metade não conta.
             let _ = fs::remove_file(pasta.join(PACOTE));
-            fs::write(pasta.join(ASSINATURA), &assinatura)?;
+            fs::write(pasta.join(ASSINATURA), assinatura)?;
             fs::write(pasta.join("parte"), &pacote)?;
             fs::rename(pasta.join("parte"), pasta.join(PACOTE))
         };

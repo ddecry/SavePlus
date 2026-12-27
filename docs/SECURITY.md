@@ -27,8 +27,8 @@ Connections use HTTPS. Dependencies are pinned in `Cargo.lock` and checked again
 - **Backups are not encrypted,** on your computer or in your cloud. Whoever can read the folder or the account can read them. Google, Microsoft and Dropbox apply their own terms to what is stored with them.
 - **There is no antivirus.** Only restore backups you made or that come from someone you trust.
 - **It can't protect an infected computer.** A malicious program running as you can read and change the same files as the app.
-- **The packages have no paid Microsoft or Apple code-signing certificate yet.** Windows SmartScreen, Windows Defender machine-learning heuristics (e.g. `Wacatac.B!ml`), or macOS Gatekeeper may show a warning on new releases. Official release packages are compiled directly from this repository on GitHub Actions (native MSVC on Windows) with GitHub Build Provenance Attestations, `SHA256SUMS.txt`, and `minisign` signatures so you can verify every file before running it:
+- **The packages have no paid Microsoft or Apple code-signing certificate yet.** Windows SmartScreen, Windows Defender machine-learning heuristics (e.g. `Wacatac.B!ml`), or macOS Gatekeeper may show a warning on new releases. Official release packages are compiled directly from this repository on GitHub Actions (native MSVC on Windows) with GitHub Build Provenance Attestations. You can check each file before running it, with the signature from [`signatures/`](../signatures):
 
 ```sh
-minisign -Vm SavePlus-Windows.zip -p assets/update-key.pub
+minisign -Vm SavePlus-Windows.zip -x signatures/0.0.1/SavePlus-Windows.zip.minisig -p assets/update-key.pub
 ```

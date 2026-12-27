@@ -60,4 +60,4 @@ The scripts in [`scripts/`](../scripts) rebuild the databases and the packages. 
 
 1. Change the version in `Cargo.toml` and in the links of both READMEs (a test checks them), describe it in `CHANGELOG.md`, and push the tag, such as `v0.0.2`.
 2. Run the *Release* workflow by hand on that tag. It builds the packages and leaves a draft release. Nothing is published by itself.
-3. The author downloads the three `.zip` files, signs them with `scripts/sign.sh`, attaches the `.minisig` files and publishes the draft.
+3. The author downloads the three `.zip` files, signs them with `scripts/sign.sh`, pushes the new files in `signatures/` to `main` and publishes the draft. The release page only has the three packages.
