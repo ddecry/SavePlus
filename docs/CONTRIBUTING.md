@@ -4,7 +4,7 @@ Bug reports, translations and code are welcome, in English or Portuguese.
 
 ## Before you start
 
-- For a bug, open an [issue](https://github.com/ddecry/saveplus/issues/new/choose) with your system, the app version and the steps. Never attach a save that has personal data.
+- For a bug, open an [issue](https://github.com/ddecry/SavePlus/issues/new/choose) with your system, the app version and the steps. Never attach a save that has personal data.
 - For a security problem, follow the [security policy](SECURITY.md).
 - For a bigger change, open an issue first, so nobody works for nothing.
 

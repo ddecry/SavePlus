@@ -8,8 +8,8 @@
 
 Free and open source, for Windows, macOS and Linux.
 
-[![Version](https://img.shields.io/github/v/release/ddecry/saveplus?label=version&color=6f42c1)](https://github.com/ddecry/saveplus/releases/latest)
-[![Tests](https://github.com/ddecry/saveplus/actions/workflows/ci.yml/badge.svg)](https://github.com/ddecry/saveplus/actions/workflows/ci.yml)
+[![Version](https://img.shields.io/github/v/release/ddecry/SavePlus?label=version&color=6f42c1)](https://github.com/ddecry/SavePlus/releases/latest)
+[![Tests](https://img.shields.io/github/actions/workflow/status/ddecry/SavePlus/ci.yml?label=tests)](https://github.com/ddecry/SavePlus/actions/workflows/ci.yml)
 [![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-blue)](LICENSE)
 
 [Download](#download) · [Features](#features) · [Security and privacy](#security-and-privacy) · [Contributing](docs/CONTRIBUTING.md) · [Português](docs/README.pt-BR.md)
@@ -22,26 +22,27 @@ https://github.com/user-attachments/assets/4ddacd2f-f610-48d0-83dc-3c6a18daad34
 
 | System | File | How to open it |
 | --- | --- | --- |
-| **Windows** 10 or 11, 64-bit | [SavePlus.zip](https://github.com/ddecry/saveplus/releases/download/v0.0.1/SavePlus.zip) | Unzip and open `SavePlus.exe` |
-| **macOS** 11 or later, Apple silicon and Intel | [SavePlus.dmg](https://github.com/ddecry/saveplus/releases/download/v0.0.1/SavePlus.dmg) | Drag it to Applications |
-| **Linux** x86-64, glibc 2.35 or later, OpenSSL 3 | [SavePlus.tar.gz](https://github.com/ddecry/saveplus/releases/download/v0.0.1/SavePlus.tar.gz) | Extract and open `SavePlus` |
+| **Windows** 10 or 11, 64-bit | [SavePlus-Windows.zip](https://github.com/ddecry/SavePlus/releases/download/v0.0.1/SavePlus-Windows.zip) | Unzip and open `SavePlus.exe` |
+| **macOS** 11 or later, Apple silicon and Intel | [SavePlus-macOS.zip](https://github.com/ddecry/SavePlus/releases/download/v0.0.1/SavePlus-macOS.zip) | Unzip and drag `SavePlus.app` to Applications |
+| **Linux** x86-64, glibc 2.35 or later, OpenSSL 3 | [SavePlus-Linux.zip](https://github.com/ddecry/SavePlus/releases/download/v0.0.1/SavePlus-Linux.zip) | Unzip and open `SavePlus` |
 
-You only need to download it once: the app updates itself. Checksums are on the [release page](https://github.com/ddecry/saveplus/releases/tag/v0.0.1).
+You only need to download it once: the app updates itself. Checksums and `.minisig` signatures are on the [release page](https://github.com/ddecry/SavePlus/releases/tag/v0.0.1).
 
 > [!NOTE]
-> This is the first public version. Keep a copy of the saves you can't lose, and please [report what goes wrong](https://github.com/ddecry/saveplus/issues/new/choose).
+> This is the first public version. Keep a copy of the saves you can't lose, and please [report what goes wrong](https://github.com/ddecry/SavePlus/issues/new/choose).
 
 <details>
-<summary><b>Your system will warn you the first time</b></summary>
+<summary><b>Your system or antivirus may warn you the first time</b></summary>
 
 <br>
 
-The app has no paid Microsoft or Apple certificate, so neither system knows who made it.
+The app has no paid Microsoft or Apple code-signing certificate yet, so Windows SmartScreen, Windows Defender heuristic/machine-learning scanners (such as `Wacatac.B!ml`), or macOS Gatekeeper may flag a newly published build as unrecognized.
 
-- **Windows:** on the SmartScreen notice, choose *More info*, then *Run anyway*.
+- **Official builds are compiled directly from this public repository on GitHub Actions** (native MSVC on `windows-latest`, universal ARM+Intel on `macos-latest`, Ubuntu on `ubuntu-22.04`) and include verifiable `SHA256SUMS.txt`, `.minisig` signatures and GitHub Build Provenance Attestations.
+- **Windows:** on the SmartScreen notice, choose *More info*, then *Run anyway*. Always verify the SHA-256 hash against `SHA256SUMS.txt` first.
 - **macOS:** try to open it once, then go to *System Settings → Privacy & Security* and choose *Open Anyway*.
 
-Only do this with files downloaded from this page. If you would rather not trust a ready-made file, [build it yourself](#build-from-source).
+Only download SavePlus from this official GitHub repository. If you prefer not to trust a prebuilt binary, [build it yourself](#build-from-source).
 
 </details>
 
@@ -110,8 +111,8 @@ Details, limits and how to report a problem are in the [security policy](docs/SE
 You need [Rust](https://rustup.rs). On Linux, also `libssl-dev` and `pkg-config`.
 
 ```sh
-git clone https://github.com/ddecry/saveplus
-cd saveplus
+git clone https://github.com/ddecry/SavePlus
+cd SavePlus
 cargo run --release
 ```
 

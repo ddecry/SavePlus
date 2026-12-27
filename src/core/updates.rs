@@ -17,7 +17,7 @@ use ureq::tls::{RootCerts, TlsConfig, TlsProvider};
 
 use crate::{NOME, t};
 
-pub const REPOSITORIO: &str = "ddecry/saveplus";
+pub const REPOSITORIO: &str = "ddecry/SavePlus";
 const CHAVE: &str = include_str!("../../assets/update-key.pub");
 /// Mais que isso não é o app.
 const MAIOR_PACOTE: u64 = 100 << 20;
@@ -30,14 +30,14 @@ const SISTEMA: &str = if cfg!(windows) {
     "linux"
 };
 
-/// O pacote que o app baixa para se trocar. No Windows é o mesmo que a pessoa baixa. No Mac e no Linux ele fica ao lado
-/// do `.dmg` e do `.tar.gz`, porque a troca só lê zip e cada arquivo de uma release precisa de um nome só dele.
+/// O pacote de cada sistema na release do GitHub: um único `.zip` por sistema, usado tanto para baixar quanto para
+/// atualização automática.
 pub const ARQUIVO: &str = if cfg!(windows) {
-    "SavePlus.zip"
+    "SavePlus-Windows.zip"
 } else if cfg!(target_os = "macos") {
-    "SavePlus-mac.zip"
+    "SavePlus-macOS.zip"
 } else {
-    "SavePlus-linux.zip"
+    "SavePlus-Linux.zip"
 };
 
 /// De onde vêm as versões e a chave que confere cada uma.
@@ -159,7 +159,11 @@ impl Fonte {
         }
         let endereco = |nome: &str| {
             let arquivo = release.assets.iter().find(|a| a.name == nome)?;
-            arquivo.browser_download_url.starts_with(&self.arquivos).then(|| arquivo.browser_download_url.clone())
+            let mesmo_lugar = arquivo
+                .browser_download_url
+                .get(..self.arquivos.len())
+                .is_some_and(|prefixo| prefixo.eq_ignore_ascii_case(&self.arquivos));
+            mesmo_lugar.then(|| arquivo.browser_download_url.clone())
         };
         // Sem a assinatura ao lado, não há o que baixar.
         let pacote = endereco(ARQUIVO).filter(|p| endereco(&format!("{ARQUIVO}.minisig")) == Some(format!("{p}.minisig")));

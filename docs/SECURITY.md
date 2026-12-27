@@ -2,7 +2,7 @@
 
 ## Reporting a problem
 
-Please report vulnerabilities in private, through [Report a vulnerability](https://github.com/ddecry/saveplus/security/advisories/new), and not in a public issue. The app has a shortcut in *Settings → Help*. Say which version and system you used and how to reproduce it. Please don't attach real saves or personal data.
+Please report vulnerabilities in private, through [Report a vulnerability](https://github.com/ddecry/SavePlus/security/advisories/new), and not in a public issue. The app has a shortcut in *Settings → Help*. Say which version and system you used and how to reproduce it. Please don't attach real saves or personal data.
 
 Only the latest version gets fixes. This is a small project, so there is no promised response time and no reward.
 
@@ -27,8 +27,8 @@ Connections use HTTPS. Dependencies are pinned in `Cargo.lock` and checked again
 - **Backups are not encrypted,** on your computer or in your cloud. Whoever can read the folder or the account can read them. Google, Microsoft and Dropbox apply their own terms to what is stored with them.
 - **There is no antivirus.** Only restore backups you made or that come from someone you trust.
 - **It can't protect an infected computer.** A malicious program running as you can read and change the same files as the app.
-- **The packages have no Microsoft or Apple certificate.** Your system can't confirm who made them. You can compare every file with `SHA256SUMS.txt`. When a release has `.minisig` files, you can also check the `.zip` files with the project's key:
+- **The packages have no paid Microsoft or Apple code-signing certificate yet.** Windows SmartScreen, Windows Defender machine-learning heuristics (e.g. `Wacatac.B!ml`), or macOS Gatekeeper may show a warning on new releases. Official release packages are compiled directly from this repository on GitHub Actions (native MSVC on Windows) with GitHub Build Provenance Attestations, `SHA256SUMS.txt`, and `minisign` signatures so you can verify every file before running it:
 
 ```sh
-minisign -Vm SavePlus.zip -p assets/update-key.pub
+minisign -Vm SavePlus-Windows.zip -p assets/update-key.pub
 ```

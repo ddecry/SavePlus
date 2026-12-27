@@ -1184,11 +1184,11 @@ fn configuracao_com_etiquetas_abre_sem_perder_o_resto() {
 /// Os links de baixar dizem a versão, porque o GitHub não conta uma versão de teste como a última.
 #[test]
 fn links_de_baixar_levam_a_esta_versao() {
-    let base = format!("https://github.com/ddecry/saveplus/releases/download/v{}/", env!("CARGO_PKG_VERSION"));
+    let base = format!("https://github.com/ddecry/SavePlus/releases/download/v{}/", env!("CARGO_PKG_VERSION"));
     for leia in [include_str!("../README.md"), include_str!("../docs/README.pt-BR.md")] {
         let links: Vec<&str> =
             leia.split("](").skip(1).filter_map(|r| r.split(')').next()).filter(|l| l.contains("/download/")).collect();
-        assert_eq!(links, ["zip", "dmg", "tar.gz"].map(|fim| format!("{base}SavePlus.{fim}")));
+        assert_eq!(links, ["Windows", "macOS", "Linux"].map(|so| format!("{base}SavePlus-{so}.zip")));
     }
 }
 
@@ -1199,7 +1199,7 @@ fn relato_nao_leva_nada_da_pessoa() {
     (config.nuvem, config.foto) = (Some("Ana".into()), "https://x/ana.png".into());
     config.jogos.insert("celeste".into(), AjusteJogo { nome: "Celeste".into(), ..Default::default() });
     let bug = endereco(Assunto::Bug);
-    assert!(bug.starts_with("https://github.com/ddecry/saveplus/issues/new?template=bug.yml&version="), "{bug}");
+    assert!(bug.starts_with("https://github.com/ddecry/SavePlus/issues/new?template=bug.yml&version="), "{bug}");
     assert!(!bug.contains([' ', '"', '(']), "{bug}");
     assert!(endereco(Assunto::Seguranca).ends_with("/security/advisories/new"));
     let texto = detalhes(&config);

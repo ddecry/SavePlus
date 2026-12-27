@@ -236,7 +236,7 @@ fn sem_release_ou_sem_chave_nao_instala() {
 
     // Um pacote de outro lugar não é baixado.
     let mut fonte = m.release(novo.clone(), m.assinar(&novo, &comentario));
-    fonte.arquivos = "https://github.com/ddecry/saveplus/releases/".into();
+    fonte.arquivos = "https://github.com/ddecry/SavePlus/releases/".into();
     assert_eq!(achar(&fonte, "1.0.0").pacote, None);
 }
 

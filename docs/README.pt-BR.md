@@ -8,8 +8,8 @@
 
 Grátis e de código aberto, para Windows, macOS e Linux.
 
-[![Version](https://img.shields.io/github/v/release/ddecry/saveplus?label=vers%C3%A3o&color=6f42c1)](https://github.com/ddecry/saveplus/releases/latest)
-[![Tests](https://github.com/ddecry/saveplus/actions/workflows/ci.yml/badge.svg)](https://github.com/ddecry/saveplus/actions/workflows/ci.yml)
+[![Version](https://img.shields.io/github/v/release/ddecry/SavePlus?label=vers%C3%A3o&color=6f42c1)](https://github.com/ddecry/SavePlus/releases/latest)
+[![Tests](https://img.shields.io/github/actions/workflow/status/ddecry/SavePlus/ci.yml?label=testes)](https://github.com/ddecry/SavePlus/actions/workflows/ci.yml)
 [![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-blue)](../LICENSE)
 
 [Baixar](#baixar) · [O que ele faz](#o-que-ele-faz) · [Segurança e privacidade](#segurança-e-privacidade) · [Contribuir](CONTRIBUTING.md) · [English](../README.md)
@@ -22,26 +22,27 @@ https://github.com/user-attachments/assets/4ddacd2f-f610-48d0-83dc-3c6a18daad34
 
 | Sistema | Arquivo | Como abrir |
 | --- | --- | --- |
-| **Windows** 10 ou 11, 64 bits | [SavePlus.zip](https://github.com/ddecry/saveplus/releases/download/v0.0.1/SavePlus.zip) | Extraia e abra o `SavePlus.exe` |
-| **macOS** 11 ou mais novo, chip Apple e Intel | [SavePlus.dmg](https://github.com/ddecry/saveplus/releases/download/v0.0.1/SavePlus.dmg) | Arraste para Aplicativos |
-| **Linux** x86-64, glibc 2.35 ou mais nova, OpenSSL 3 | [SavePlus.tar.gz](https://github.com/ddecry/saveplus/releases/download/v0.0.1/SavePlus.tar.gz) | Extraia e abra o `SavePlus` |
+| **Windows** 10 ou 11, 64 bits | [SavePlus-Windows.zip](https://github.com/ddecry/SavePlus/releases/download/v0.0.1/SavePlus-Windows.zip) | Extraia e abra o `SavePlus.exe` |
+| **macOS** 11 ou mais novo, chip Apple e Intel | [SavePlus-macOS.zip](https://github.com/ddecry/SavePlus/releases/download/v0.0.1/SavePlus-macOS.zip) | Extraia e arraste `SavePlus.app` para Aplicativos |
+| **Linux** x86-64, glibc 2.35 ou mais nova, OpenSSL 3 | [SavePlus-Linux.zip](https://github.com/ddecry/SavePlus/releases/download/v0.0.1/SavePlus-Linux.zip) | Extraia e abra o `SavePlus` |
 
-Só precisa baixar uma vez: o app se atualiza sozinho. As somas para conferir os arquivos estão na [página da versão](https://github.com/ddecry/saveplus/releases/tag/v0.0.1).
+Só precisa baixar uma vez: o app se atualiza sozinho. As somas e assinaturas `.minisig` estão na [página da versão](https://github.com/ddecry/SavePlus/releases/tag/v0.0.1).
 
 > [!NOTE]
-> Esta é a primeira versão pública. Guarde uma cópia dos saves que você não pode perder e, por favor, [conte o que der errado](https://github.com/ddecry/saveplus/issues/new/choose).
+> Esta é a primeira versão pública. Guarde uma cópia dos saves que você não pode perder e, por favor, [conte o que der errado](https://github.com/ddecry/SavePlus/issues/new/choose).
 
 <details>
-<summary><b>O sistema vai avisar na primeira vez</b></summary>
+<summary><b>O sistema ou antivírus pode avisar na primeira vez</b></summary>
 
 <br>
 
-O app não tem um certificado pago da Microsoft nem da Apple, então nenhum dos dois sabe quem o fez.
+O app ainda não tem um certificado pago da Microsoft nem da Apple, então o Windows SmartScreen, filtros heurísticos/de aprendizado de máquina do Windows Defender (como `Wacatac.B!ml`) ou o Gatekeeper do macOS podem sinalizar uma versão recém-publicada como desconhecida.
 
-- **Windows:** no aviso do SmartScreen, escolha *Mais informações* e *Executar assim mesmo*.
+- **As builds oficiais são compiladas direto deste código público no GitHub Actions** (MSVC nativo no `windows-latest`, universal Apple Silicon + Intel no `macos-latest` e Ubuntu no `ubuntu-22.04`) com `SHA256SUMS.txt`, assinaturas `.minisig` e GitHub Build Provenance Attestation verificáveis.
+- **Windows:** no aviso do SmartScreen, escolha *Mais informações* e *Executar assim mesmo*. Confira o hash SHA-256 em `SHA256SUMS.txt` antes de abrir.
 - **macOS:** tente abrir uma vez, vá em *Ajustes do Sistema → Privacidade e Segurança* e escolha *Abrir Mesmo Assim*.
 
-Só faça isso com arquivos baixados desta página. Se preferir não confiar em um arquivo pronto, [compile você mesmo](#como-compilar).
+Baixe o SavePlus apenas deste repositório oficial no GitHub. Se preferir não confiar em um arquivo pronto, [compile você mesmo](#como-compilar).
 
 </details>
 
@@ -110,8 +111,8 @@ Os detalhes, os limites e como avisar de um problema estão em [SECURITY.md](SEC
 Precisa do [Rust](https://rustup.rs). No Linux, também de `libssl-dev` e `pkg-config`.
 
 ```sh
-git clone https://github.com/ddecry/saveplus
-cd saveplus
+git clone https://github.com/ddecry/SavePlus
+cd SavePlus
 cargo run --release
 ```
 

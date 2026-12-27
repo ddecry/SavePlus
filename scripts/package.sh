@@ -1,13 +1,11 @@
 #!/usr/bin/env bash
-# Builds the app and makes the packages of one system, in the format that the automatic update accepts.
+# Builds the app and makes the single package of one system, used both for manual downloads and automatic updates.
 #
 # Usage: scripts/package.sh mac|windows|linux output-folder
-#   mac      on a Mac, for Apple silicon and Intel. Makes SavePlus.dmg.
-#   windows  on Windows, with Git Bash. Makes SavePlus.zip. On another system, use TARGET=x86_64-pc-windows-gnu with MinGW
-#            installed.
-#   linux    on Linux, with libssl-dev and pkg-config. Makes SavePlus.tar.gz.
-# Mac and Linux also get a zip with the name of the system, which only the automatic update uses. It can't read the other
-# formats, and SavePlus.zip is already the Windows one.
+#   mac      on a Mac, for Apple silicon and Intel. Makes SavePlus-macOS.zip.
+#   windows  on Windows, with Git Bash (MSVC). Makes SavePlus-Windows.zip.
+#            On another system, use TARGET=x86_64-pc-windows-gnu with MinGW installed.
+#   linux    on Linux, with libssl-dev and pkg-config. Makes SavePlus-Linux.zip.
 # The output folder can't have an earlier package of the same system.
 #
 # Public packages carry no server address. To build one that syncs with a server, give its address in NUVEM_ENDERECO.
@@ -22,9 +20,9 @@ name=$(cat assets/name.txt)
 version=$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -1)
 python=$(command -v python3 || command -v python)
 case $system in
-mac) packages=("$name.dmg" "$name-mac.zip") ;;
-windows) packages=("$name.zip") ;;
-linux) packages=("$name.tar.gz" "$name-linux.zip") ;;
+mac) packages=("$name-macOS.zip") ;;
+windows) packages=("$name-Windows.zip") ;;
+linux) packages=("$name-Linux.zip") ;;
 *)
     echo "unknown system: $system" >&2
     exit 1
@@ -71,7 +69,7 @@ P
 case $system in
 mac)
     export MACOSX_DEPLOYMENT_TARGET=11.0
-    app="$temp/dmg/$name.app"
+    app="$temp/$name.app"
     mkdir -p "$app/Contents/MacOS" "$app/Contents/Resources"
     arm=$(build aarch64-apple-darwin "")
     intel=$(build x86_64-apple-darwin "")
@@ -83,9 +81,7 @@ mac)
     xattr -cr "$app"
     codesign --force --deep --sign - "$app"
     codesign --verify --deep --strict "$app"
-    ditto -c -k --norsrc --noextattr --keepParent "$app" "$output/$name-mac.zip"
-    ln -s /Applications "$temp/dmg/Applications"
-    hdiutil create -quiet -volname "$name" -srcfolder "$temp/dmg" -ov -format UDZO "$output/$name.dmg"
+    ditto -c -k --norsrc --noextattr --keepParent "$app" "$output/$name-macOS.zip"
     ;;
 windows | linux)
     if [ "$system" = windows ]; then
@@ -98,12 +94,11 @@ windows | linux)
     cp "$program" "$temp/$name/$name$extension"
     "$python" scripts/collect_licenses.py "$temp/$name/licenses"
     if [ "$system" = windows ]; then
-        make_zip "$temp" "$output/$name.zip"
+        make_zip "$temp" "$output/$name-Windows.zip"
     else
         cp assets/icons/icon.png "$temp/$name/$name.png"
         chmod -R u=rwX,go=rX "$temp/$name"
-        tar --owner=0 --group=0 -czf "$output/$name.tar.gz" -C "$temp" "$name"
-        make_zip "$temp" "$output/$name-linux.zip"
+        make_zip "$temp" "$output/$name-Linux.zip"
     fi
     ;;
 esac

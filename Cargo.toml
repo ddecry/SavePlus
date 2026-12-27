@@ -4,7 +4,7 @@ version = "0.0.1"
 edition = "2024"
 license = "GPL-3.0-only"
 description = "Automatic backups for your PC game saves"
-repository = "https://github.com/ddecry/saveplus"
+repository = "https://github.com/ddecry/SavePlus"
 readme = "README.md"
 
 [lib]

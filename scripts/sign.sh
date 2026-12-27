@@ -24,11 +24,10 @@ if [ "$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -1)" != "$version"
     echo "the version in Cargo.toml is not $version" >&2
     exit 1
 fi
-# These are the zips that the automatic update downloads. The Windows one is also what people download.
+# The single zip per system, used both for manual downloads and automatic updates.
 systems=()
-for system in windows mac linux; do
-    package="$folder/$name-$system.zip"
-    [ "$system" != windows ] || package="$folder/$name.zip"
+for item in "windows=$name-Windows.zip" "mac=$name-macOS.zip" "linux=$name-Linux.zip"; do
+    system=${item%%=*} package="$folder/${item#*=}"
     [ ! -f "$package" ] || systems+=("$system=$package")
 done
 [ ${#systems[@]} -gt 0 ] || { echo "no packages in $folder" >&2; exit 1; }
