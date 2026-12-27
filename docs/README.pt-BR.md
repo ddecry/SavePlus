@@ -18,7 +18,7 @@ Grátis e de código aberto, para Windows, macOS e Linux.
 
 </div>
 
-https://github.com/user-attachments/assets/efccaf81-c4c0-4778-b349-b100fc36c143
+https://github.com/user-attachments/assets/74bba4e1-bf98-4e93-8548-2788159cc097
 
 ## Baixar
 
