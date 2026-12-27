@@ -16,6 +16,8 @@ Free and open source, for Windows, macOS and Linux.
 
 </div>
 
+https://github.com/user-attachments/assets/7592086d-657f-497c-9750-23653ec5b61f
+
 ## Download
 
 | System | File | How to open it |
@@ -42,6 +44,18 @@ The app has no paid Microsoft or Apple certificate, so neither system knows who 
 Only do this with files downloaded from this page. If you would rather not trust a ready-made file, [build it yourself](#build-from-source).
 
 </details>
+
+## Screenshots
+
+![Home page, with the week's activity and the most played games](https://github.com/user-attachments/assets/f9324163-ffbb-48fa-809e-0bd2398b9ac6)
+
+| Library | Every backup of a game |
+| --- | --- |
+| ![Library with the covers of the games](https://github.com/user-attachments/assets/eb73be1d-e544-4b0e-8166-f8cba82c9d04) | ![A game page, with its backups](https://github.com/user-attachments/assets/0b92db45-6b16-4ab3-a000-bdaea150f979) |
+| **Your backups, your cloud** | **Seven themes, dark and light** |
+| ![Settings, with Google Drive connected](https://github.com/user-attachments/assets/345fd619-2cc2-4050-9788-5ba0f101dedd) | ![A game page in the light theme](https://github.com/user-attachments/assets/75400730-449e-435b-9a54-f56182aa3abb) |
+
+<sub>Taken from the app with a sample library. Game titles and artwork belong to their respective owners, who are not affiliated with this project.</sub>
 
 ## Features
 

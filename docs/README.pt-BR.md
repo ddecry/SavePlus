@@ -16,6 +16,8 @@ Grátis e de código aberto, para Windows, macOS e Linux.
 
 </div>
 
+https://github.com/user-attachments/assets/7592086d-657f-497c-9750-23653ec5b61f
+
 ## Baixar
 
 | Sistema | Arquivo | Como abrir |
@@ -42,6 +44,18 @@ O app não tem um certificado pago da Microsoft nem da Apple, então nenhum dos 
 Só faça isso com arquivos baixados desta página. Se preferir não confiar em um arquivo pronto, [compile você mesmo](#como-compilar).
 
 </details>
+
+## Imagens
+
+![Início, com a atividade da semana e os jogos mais jogados](https://github.com/user-attachments/assets/f9324163-ffbb-48fa-809e-0bd2398b9ac6)
+
+| Biblioteca | Todos os backups de um jogo |
+| --- | --- |
+| ![Biblioteca com as capas dos jogos](https://github.com/user-attachments/assets/eb73be1d-e544-4b0e-8166-f8cba82c9d04) | ![Página de um jogo, com os backups](https://github.com/user-attachments/assets/0b92db45-6b16-4ab3-a000-bdaea150f979) |
+| **Seus backups, na sua nuvem** | **Sete temas, escuros e claros** |
+| ![Configurações, com o Google Drive conectado](https://github.com/user-attachments/assets/345fd619-2cc2-4050-9788-5ba0f101dedd) | ![Página de um jogo no tema claro](https://github.com/user-attachments/assets/75400730-449e-435b-9a54-f56182aa3abb) |
+
+<sub>Tiradas do app com uma biblioteca de exemplo. Os nomes e as artes dos jogos pertencem aos seus donos, que não têm ligação com o projeto.</sub>
 
 ## O que ele faz
 
