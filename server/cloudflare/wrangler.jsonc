@@ -1,0 +1,37 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "saveplus-nuvem",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  // Every hour, deletes what is left of interrupted uploads.
+  "triggers": { "crons": ["17 * * * *"] },
+  "r2_buckets": [{ "binding": "ARQUIVOS", "bucket_name": "saveplus-saves" }],
+  // Replace database_id with the one that "wrangler d1 create saveplus" shows.
+  "d1_databases": [
+    {
+      "binding": "NUVEM_DB",
+      "database_name": "saveplus",
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations"
+    }
+  ],
+  // Requests a minute from each internet address.
+  "ratelimits": [
+    { "name": "POR_IP", "namespace_id": "1001", "simple": { "limit": 200, "period": 60 } },
+    { "name": "LOGIN_POR_IP", "namespace_id": "1002", "simple": { "limit": 10, "period": 60 } }
+  ],
+  "vars": {
+    // The free plan of R2 goes up to 10 GB, for all the buckets of the account. Leave room for the others.
+    "TOTAL_MB": "2000",
+    "CONTA_MB": "250",
+    "ARQUIVO_MB": "95",
+    // Backups kept for each game. The oldest ones are removed automatically.
+    "COPIAS_POR_JOGO": "10",
+    // Uploads a day. R2 gives 1 million a month for free, about 32 thousand a day.
+    "ENVIOS_POR_DIA": "25000",
+    "ENVIOS_POR_CONTA": "300",
+    // New accounts a day, and minimum age of the Discord or GitHub account.
+    "CONTAS_POR_DIA": "200",
+    "IDADE_MINIMA_DIAS": "30"
+  }
+}
