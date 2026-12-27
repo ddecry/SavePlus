@@ -1,0 +1,59 @@
+# Builds the packages of the three systems and, on a tag, leaves a draft release. It only runs when someone asks for it,
+# and nothing is published by itself: the author downloads the packages, signs them on their own machine with
+# scripts/sign.sh, attaches the signatures and publishes. The key never goes through GitHub, and no secret is needed.
+name: Release
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    strategy:
+      matrix:
+        include:
+          - { system: mac, os: macos-latest, targets: "aarch64-apple-darwin,x86_64-apple-darwin" }
+          - { system: windows, os: windows-latest, targets: x86_64-pc-windows-msvc }
+          - { system: linux, os: ubuntu-22.04, targets: x86_64-unknown-linux-gnu }
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31
+        with:
+          toolchain: stable
+          targets: ${{ matrix.targets }}
+      - if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y libssl-dev pkg-config
+      - shell: bash
+        run: scripts/package.sh "${{ matrix.system }}" packages
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: package-${{ matrix.system }}
+          path: packages/*
+          if-no-files-found: error
+
+  draft:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: package
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          path: packages
+          merge-multiple: true
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          VERSION: ${{ github.ref_name }}
+        run: |
+          (cd packages && sha256sum * > SHA256SUMS.txt)
+          options=(--draft --verify-tag --generate-notes --title "SavePlus ${VERSION#v}")
+          # A version with a hyphen, like 1.1.0-beta.1, is a pre-release.
+          case $VERSION in *-*) options+=(--prerelease) ;; esac
+          gh release create "$VERSION" packages/* "${options[@]}"
