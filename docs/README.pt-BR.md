@@ -1,0 +1,116 @@
+<div align="center">
+
+<img src="../assets/icons/icon.png" width="96" alt="">
+
+# SavePlus
+
+**Backup automático dos saves dos seus jogos de PC, no computador ou na sua própria nuvem.**
+
+Grátis e de código aberto, para Windows, macOS e Linux.
+
+[![Version](https://img.shields.io/github/v/release/ddecry/saveplus?label=vers%C3%A3o&color=6f42c1)](https://github.com/ddecry/saveplus/releases/latest)
+[![Tests](https://github.com/ddecry/saveplus/actions/workflows/ci.yml/badge.svg)](https://github.com/ddecry/saveplus/actions/workflows/ci.yml)
+[![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-blue)](../LICENSE)
+
+[Baixar](#baixar) · [O que ele faz](#o-que-ele-faz) · [Segurança e privacidade](#segurança-e-privacidade) · [Contribuir](CONTRIBUTING.md) · [English](../README.md)
+
+</div>
+
+## Baixar
+
+| Sistema | Arquivo | Como abrir |
+| --- | --- | --- |
+| **Windows** 10 ou 11, 64 bits | [SavePlus.zip](https://github.com/ddecry/saveplus/releases/download/v0.0.1/SavePlus.zip) | Extraia e abra o `SavePlus.exe` |
+| **macOS** 11 ou mais novo, chip Apple e Intel | [SavePlus.dmg](https://github.com/ddecry/saveplus/releases/download/v0.0.1/SavePlus.dmg) | Arraste para Aplicativos |
+| **Linux** x86-64, glibc 2.35 ou mais nova, OpenSSL 3 | [SavePlus.tar.gz](https://github.com/ddecry/saveplus/releases/download/v0.0.1/SavePlus.tar.gz) | Extraia e abra o `SavePlus` |
+
+Só precisa baixar uma vez: o app se atualiza sozinho. As somas para conferir os arquivos estão na [página da versão](https://github.com/ddecry/saveplus/releases/tag/v0.0.1).
+
+> [!NOTE]
+> Esta é a primeira versão pública. Guarde uma cópia dos saves que você não pode perder e, por favor, [conte o que der errado](https://github.com/ddecry/saveplus/issues/new/choose).
+
+<details>
+<summary><b>O sistema vai avisar na primeira vez</b></summary>
+
+<br>
+
+O app não tem um certificado pago da Microsoft nem da Apple, então nenhum dos dois sabe quem o fez.
+
+- **Windows:** no aviso do SmartScreen, escolha *Mais informações* e *Executar assim mesmo*.
+- **macOS:** tente abrir uma vez, vá em *Ajustes do Sistema → Privacidade e Segurança* e escolha *Abrir Mesmo Assim*.
+
+Só faça isso com arquivos baixados desta página. Se preferir não confiar em um arquivo pronto, [compile você mesmo](#como-compilar).
+
+</details>
+
+## O que ele faz
+
+- **Acha seus jogos e saves.** Procura na Steam, na Epic, no GOG e nas pastas que você indicar, e conhece o lugar do save de milhares de jogos, até dos que você já desinstalou.
+- **Faz backup enquanto você joga.** Percebe o jogo aberto, faz um backup a cada 5 minutos, se o save mudou, e outro quando você fecha.
+- **Restaura com segurança.** O save atual ganha um backup antes de ser trocado, para você sempre poder voltar.
+- **Percebe save corrompido.** Se um save ficar vazio ou muito menor de repente, o app avisa, separa esse backup e oferece o último bom.
+- **Usa a sua nuvem.** Conecte o Google Drive, o OneDrive ou o Dropbox com um clique. Em outro computador com a mesma nuvem, o app acha seus backups e oferece restaurar.
+- **Tem vários saves por jogo.** Dê nomes, como "100%" e "Nova campanha", e troque entre eles.
+- **Cuida dos emuladores.** Os jogos de Ryujinx, Yuzu e sucessores, RPCS3 e PPSSPP ganham o próprio card. Os cartões de memória do DuckStation, PCSX2 e Dolphin são salvos inteiros.
+- **Aprende jogos que não conhece.** Se não souber onde fica o save, vê o que muda enquanto você joga e sugere a pasta. Você confirma.
+- **Não repete o que a loja já faz.** Jogos com save na nuvem da Steam, da Epic ou do GOG ficam fora do backup automático, a não ser que você ligue.
+- **Não atrapalha.** Enquanto você joga, desliga os efeitos visuais e usa menos memória.
+
+Cada backup é um `.zip` comum, na pasta que você escolher. Dá para abrir sem o app.
+
+O app fala português, inglês, espanhol, francês, alemão e italiano.
+
+## A sua nuvem
+
+Em *Configurações → Onde salvar*, escolha Google Drive, OneDrive ou Dropbox. O SavePlus salva na pasta que o programa da própria nuvem mantém no seu computador, e esse programa faz o envio. O SavePlus nunca pede a sua senha nem tem acesso à sua conta.
+
+- O programa da nuvem precisa estar instalado e com a sua conta. Se não estiver, o botão abre o site dele, e o SavePlus conecta quando você voltar.
+- Dá para desconectar ou trocar a qualquer momento. Nada é apagado.
+- Dois computadores podem usar a mesma nuvem. Nenhum apaga os backups automáticos do outro ao abrir espaço para novos.
+
+Nesta versão não há conta nem servidor do SavePlus. A pasta [`server/`](../server) tem o código de um servidor opcional, que você mesmo pode hospedar.
+
+## Segurança e privacidade
+
+- **Sem conta, anúncios ou rastreamento.** O app não envia dados de uso.
+- **As atualizações são assinadas.** O app só instala uma versão assinada com a chave do projeto e recusa as mais antigas. Dá para desligar as atualizações.
+- **Arquivos de fora são conferidos.** O app procura caminhos perigosos, tamanhos falsos e arquivos feitos para encher o disco. Se um backup traz programas, você é avisado.
+- **Os backups são conferidos depois de gravados,** e nada é trocado sem uma cópia do que estava lá.
+- **Os backups não são criptografados.** Quem consegue ler a sua pasta ou a sua conta na nuvem consegue ler os backups.
+
+O app usa a internet para buscar atualizações no GitHub e capas na Steam, na Microsoft Store e no GameTDB. Esses serviços veem o seu endereço IP e qual capa foi pedida. O SteamGridDB só é usado se você puser uma chave. Dá para desligar as capas.
+
+Se o Discord estiver aberto, o seu perfil mostra o jogo aberto, as horas de jogo e o último backup. O SavePlus só conversa com o programa do Discord no seu computador. Dá para desligar em *Configurações → Atividade no Discord*.
+
+Os detalhes, os limites e como avisar de um problema estão em [SECURITY.md](SECURITY.md) (em inglês).
+
+## O que ainda não faz
+
+- **O backup automático precisa do app aberto.** Ele pode ficar minimizado e abrir com o computador.
+- **Saves no Registro do Windows são cobertos em parte.** O app copia as chaves que conhece de cada jogo. Esses jogos não têm backup automático enquanto você joga, e trocar de save ou começar do zero não limpa as chaves que já estão lá.
+- **Saves do Xbox e do Game Pass** não foram testados.
+- **O Linux** foi muito pouco testado, e só no Ubuntu. Lá não há ícone na bandeja.
+
+## Como compilar
+
+Precisa do [Rust](https://rustup.rs). No Linux, também de `libssl-dev` e `pkg-config`.
+
+```sh
+git clone https://github.com/ddecry/saveplus
+cd saveplus
+cargo run --release
+```
+
+`cargo test` roda os testes, e `scripts/package.sh` gera os mesmos pacotes das versões. O mapa do código está em [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Créditos e licença
+
+O SavePlus usa a licença [GPL-3.0](../LICENSE). Cada pacote leva as licenças de tudo o que está nele.
+
+- Locais de save: [Ludusavi Manifest](https://github.com/mtkennerly/ludusavi-manifest), MIT, feito com dados do [PCGamingWiki](https://www.pcgamingwiki.com).
+- Catálogo de jogos: [steamdb](https://github.com/leinstay/steamdb), de leinstay, GPL-3.0.
+- Letra: [Inter](https://github.com/rsms/inter), SIL OFL 1.1.
+- Ícones: [Phosphor](https://phosphoricons.com), MIT. Logos: [Simple Icons](https://simpleicons.org), CC0.
+- Visual inspirado no [Lichii](https://github.com/zortos293/lichii) e no [XSEmu Launcher](https://github.com/zortos293/XSEmu), sem código nem imagens deles.
+
+As capas são baixadas na hora do uso e pertencem aos estúdios. Nintendo, PlayStation, Discord, Steam, Epic Games, GOG, Google Drive, Dropbox e OneDrive são marcas dos seus donos, e o projeto não tem ligação com eles.

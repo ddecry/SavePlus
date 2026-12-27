@@ -1,0 +1,40 @@
+name: Bug
+description: Something went wrong
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please don't attach saves or pictures with personal data.
+        For a security problem, use the Security tab.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you did, what you expected and what you saw.
+    validations: { required: true }
+  - type: input
+    id: game
+    attributes:
+      label: Game and store or emulator
+  - type: input
+    id: version
+    attributes:
+      label: App version
+      placeholder: 0.0.1
+    validations: { required: true }
+  - type: input
+    id: system
+    attributes:
+      label: System
+      placeholder: Windows 11, macOS 15, Ubuntu 24.04
+    validations: { required: true }
+  - type: input
+    id: language
+    attributes:
+      label: App language
+  - type: textarea
+    id: details
+    attributes:
+      label: Technical details (optional)
+      description: Settings → Help → Copy, in the app.
