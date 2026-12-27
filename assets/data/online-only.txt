@@ -1,0 +1,54 @@
+# Games that keep the progress in the player's account. One name per line, the same as in the database.
+Albion Online
+Apex Legends
+Arknights: Endfield
+Black Desert
+Blue Archive
+Counter-Strike 2
+Dead by Daylight
+Destiny 2
+Diablo III
+Diablo Immortal
+Diablo IV
+Dota 2
+Escape from Tarkov
+EVE Online
+Fall Guys
+Final Fantasy XIV: A Realm Reborn
+Fortnite
+Genshin Impact
+Guild Wars
+Guild Wars 2
+Hearthstone
+Honkai Impact 3rd
+Honkai: Star Rail
+League of Legends
+Legends of Runeterra
+Lineage II
+Lost Ark
+MapleStory
+Marvel Rivals
+Old School RuneScape
+Once Human
+Overwatch 2
+Paladins: Champions of the Realm
+Path of Exile
+Path of Exile 2
+Persona 5: The Phantom X
+PUBG: Battlegrounds
+Ragnarok Online
+Roblox
+RuneScape
+Sea of Thieves
+Smite
+Smite 2
+The Elder Scrolls Online
+The Finals
+Tower of Fantasy
+Valorant
+War Thunder
+Warframe
+World of Tanks
+World of Warcraft
+Wuthering Waves
+Zenless Zone Zero

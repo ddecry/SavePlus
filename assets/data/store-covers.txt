@@ -1,0 +1,74 @@
+# Name in the database | Microsoft Store code. Candidates from scripts/build_store_covers.py, checked one by one.
+2XKO | 9PNWBQ5561CK
+A Knight's Quest | C1Q2M0GDC8BM
+Alan Wake Remastered | 9NKB1B50PZLZ
+American McGee's Alice | BPN8Q5W69V7M
+Asphalt 8: Airborne | 9WZDNCRFJ26J
+Blinx: The Time Sweeper | BRG51C5MWFSG
+Brok: The Brawl Bar | 9NSVCBRRGBDZ
+CastleStorm II | 9MZXV7ZGM0J5
+Comix Zone | BQSWVZL01GTK
+Crackdown 3 | 9NXR6469DM2P
+Crazy Chicken: Kart 2 | 9NNH0L78WH98
+Crazy Taxi | BTB16H9WG3JT
+Dangerous Driving | 9NTDHC46672V
+Daytona USA | BQ0MXFFQQHXP
+Dead to Rights | BT3QT07V2TGC
+Dragon's Lair Trilogy | 9N5PZVL9QNN6
+End of Abyss | 9N7QX8C7NSH2
+Feeding Frenzy | BRBRQCVTJG2D
+Final Fantasy VII | BWKXQC5BL5R1
+Final Fantasy XV Pocket Edition | 9MVR4T7ZNQ1T
+Fortnite | BT5P2X999VH2
+Forza Horizon 3 | 9NBLGGH1Z7TW
+Forza Motorsport 6: Apex | 9NBLGGH3SHM7
+Forza Street | 9N2R1ZMBX1S2
+Gears of War | BPN08ZDRPSFK
+Gears of War 4 | 9NBLGGH4PBBM
+Gears of War: Ultimate Edition | 9NBLGGH3SHM5
+Gen Atlas | 9N844WWQT04G
+Genshin Impact | 9N7TFFRRZCC9
+Golden Axe | BVGJMJ5XQVJK
+Grand Theft Auto VI | 9NP019G7NZXT
+Heroes of the Storm | 9PBRN7JS4XPC
+Horizon Chase 2 | 9NJHW559VHDB
+Hydro Thunder Hurricane | 9WZDNCRFHWFD
+Ilomilo | C3S8ZQH9ZV50
+Knocky Balls | 9N7M17DF5L7N
+League of Legends | 9PB301R051CQ
+Legends of Runeterra | 9P9XGNFNF11R
+Marvel: Ultimate Alliance | BR8GGZ8XJGJ1
+Meet the Robinsons | BSJ67WJZ3LXB
+Microsoft Bubble | 9NM8GHT6CXN4
+Microsoft Jewel | 9NC9M1NCZ7SD
+Microsoft Jigsaw | 9WZDNCRFJ9X2
+Microsoft Mahjong | 9WZDNCRFHWCP
+Microsoft Minesweeper | 9WZDNCRFHWCN
+Microsoft Solitaire Collection | 9WZDNCRFHWD2
+Microsoft Sudoku | 9WZDNCRFHV60
+Microsoft Treasure Hunt | 9WZDNCRFHW9G
+Microsoft Ultimate Word Games | 9WZDNCRFHWFG
+Minecraft: Bedrock Edition | 9NBLGGH537BL
+Minecraft: Java Edition | 9NBLGGH537BL
+Onimusha: Warlords | BVT0L7DZJ5VC
+Oolite | 9NBHLS7XQL21
+Out of Words | 9PFBV96NTXD8
+PC Building Simulator 2 | 9P9CBTJ482PN
+Phantom Dust | 9PCDNBHR11MR
+Plants vs. Zombies: Garden Warfare | BTJ0T8C04ZBV
+Plumbers Don't Wear Ties: Definitive Edition | 9PFRGPX9R5MG
+Rabbids: Party of Legends | 9PLF73SS7M6J
+Roblox | 9PMF91N3LZ3M
+Secret Weapons over Normandy | 9P3L7ZQDFJS5
+Sega Bass Fishing | BZ723JMJB1K4
+Shadow Fight 2 | 9MWZKJ1FT6KL
+Shadowrun | BSNJBK3GBDT3
+SongPop Party | 9P7ZQRHZW9GK
+Sonic CD | C569J4JN70JD
+StarCraft II | 9PB7921QZ087
+Turok 2: Seeds of Evil | BQ6ZXPCGHGC0
+Valorant | 9N1NLJK9SKRN
+Virtua Fighter 2 | BX8J7Z4CWRKQ
+Viva Piñata | BSXSL6WBJ0V7
+Wizardry: Proving Grounds of the Mad Overlord | 9PNXH7QR4ZN4
+Zoopunk | 9P9VXFZNRRKX

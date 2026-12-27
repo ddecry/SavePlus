@@ -1,0 +1,233 @@
+# Name in the database | place of the cover on GameTDB. Built by scripts/build_console_covers.py.
+80 Days | switch/US/AUSZA
+Action Girlz Racing | wii/US/RGYE5Z
+Actua Pool | ds/EN/AOLF
+AFL Live | ps3/EN/BLES01038
+Agent Hugo: Lemoon Twist | wii/EN/RHGP6Z
+Alvin and the Chipmunks | wii/US/RVBERS
+Angry Birds Star Wars | wiiu/US/AGRE52
+Anubis II | wii/US/RNVE5Z
+Asterix at the Olympic Games | wii/EN/RQXP70
+Barbie and the Three Musketeers | wii/US/R23E52
+Barbie as the Island Princess | wii/US/RBVE52
+Barbie Fashion Show: An Eye for Style | ds/US/CBFE
+Barbie Horse Adventures: Riding Camp | wii/US/RRCE52
+Barbie in the 12 Dancing Princesses | ds/US/AIPE
+Barnyard | wii/US/RBYE78
+Beast Breaker | switch/US/A3JHA
+Bee Movie Game | wii/US/RBEE52
+Bella Sara | ds/US/CB7E
+Bigfoot: Collision Course | wii/US/RVFE20
+Bionicle Heroes | wii/US/RVIE4F
+BlackSite: Area 51 | ps3/US/BLUS30101
+Bratz 4 Real | ds/US/YB9E
+Bubble Bobble | wiiu/JA/FBWJ
+Cabela's Outdoor Adventures | ps3/US/BLUS30409
+Cabela's Outdoor Adventures (2009) | ps3/US/BLUS30409
+Castlevania | wiiu/US/FB3E
+Catz | wii/EN/RC3P41
+Cave Story | 3ds/US/JD9E
+Classic British Motor Racing | wii/US/RBQENR
+Clock Tower | wiiu/JA/JBWJ
+Conan | ps3/US/BLUS30069
+Core | ds/US/CREE
+Core (2022) | ds/US/CREE
+Crash Time 4: The Syndicate | ps3/EN/BLES01427
+Crash Time 5: Undercover | ps3/EN/BLES01620
+Crazy Chicken Pirates | ds/US/KQPE
+Crazy Frog Racer | ds/EN/AFCP
+Crazy Golf | ds/US/KZGE
+Create | ps3/US/BLUS30606
+CSI: Fatal Conspiracy | wii/EN/SCIP41
+Cursed Mountain | wii/US/RQ6EJJ
+Destiny (1996) | ps3/US/BLUS31181
+Diablo III | ps3/US/BLUS31188
+Diabolik: The Original Sin | wii/EN/RVDPLG
+Diner Dash | ds/EN/A3EP
+Diner Dash: Flo on the Go | ds/US/C2NE
+Disc Room (2016) | switch/US/AZNMA
+Disney Sing It | ps3/US/BLUS30204
+Disney Sing It: High School Musical 3 - Senior Year | ps3/US/BLUS30274
+Dogz | wii/EN/RDOP41
+Donkey Kong 64 (DK64: Rekongpiled) | wiiu/US/NAAE
+Donkey Xote | ds/EN/YDXP
+Duke Nukem Forever (2001) | ps3/US/BLUS30615
+Dynasty Warriors 6 | ps3/US/BLUS30110
+Elements of Destruction | ds/US/YEDE
+Elevator Action | wiiu/JA/FB9J
+Eragon | ds/US/AEGE
+Evolution GT | ds/EN/AVXP
+F-Zero X (G-Diffuser) | wiiu/US/NAWE
+FIFA 07 | ds/EN/AF7P
+FIFA 08 | ps3/EN/BLES00132
+FIFA 09 | ps3/EN/BLES00314
+FIFA 10 | ps3/EN/BLES00615
+FIFA 11 | ps3/EN/BLES01059
+FIFA 12 | 3ds/EN/AF2D
+FIFA 13 | wiiu/EN/AF3P69
+FIFA 14 | ps3/US/BLUS31189
+FIFA 15 | ps3/US/BLUS31443
+FIFA 16 | ps3/US/BLUS31543
+FIFA 17 | ps3/US/BLUS31593
+FIFA 18 | ps3/US/BLUS31611
+Final Fantasy XIV Online (2010) | ps3/JA/BLJM61282
+Frogger (1997) | 3ds/US/AFRE
+Go West: A Lucky Luke Adventure | wii/EN/RLLP70
+Guitar Hero III: Legends of Rock | ps3/US/BLUS30074
+Guitar Hero: Aerosmith | ps3/US/BLUS30133
+Guitar Hero: World Tour | ps3/US/BLUS30164
+Hannah Montana: The Movie | ps3/US/BLUS30365
+Happy Feet | wii/US/RHFE5D
+Harry Potter and the Deathly Hallows – Part 1 | ps3/US/BLUS30575
+Harry Potter and the Deathly Hallows – Part 2 | ps3/US/BLUS30768
+Harry Potter and the Goblet of Fire | ds/US/AHPE
+Harry Potter and the Half-Blood Prince | ps3/US/BLUS30242
+Harry Potter and the Order of the Phoenix | ps3/US/BLUS30045
+Hexon (2016) | switch/US/AX3MA
+History Civil War: Secret Missions | ps3/US/BLUS30211
+Horsez | ds/US/AHZE
+Hot Wheels: Beat That! | wii/US/RHWE52
+Hover! | switch/US/AMG7A
+Ice Age 2: The Meltdown | wii/US/R2AE7D
+Ice Age: Dawn of the Dinosaurs | ps3/US/BLUS30293
+John Daly's ProStroke Golf | ps3/US/BLUS30597
+Kingdom Hearts 358/2 Days | ds/US/YKGE
+Kingdom Hearts Melody of Memory | switch/US/AUMDB
+Kung Fu Panda | ps3/JA/BLJS10024
+Lego Star Wars II: The Original Trilogy | ds/US/AL7E
+Leisure Suit Larry: Box Office Bust | ps3/US/BLUS30331
+Littlest Pet Shop | wii/US/RLPE69
+Lode Runner | wiiu/US/FAVE
+Madagascar | ds/US/AMGE
+Madagascar: Escape 2 Africa | wii/US/RRGE52
+Manhunt 2 | wii/US/RHTE54
+Mario Kart 64 (Recompiled) | wiiu/US/NALE
+Medal of Honor: Warfighter | ps3/US/BLUS30990
+Mega Man | wiiu/US/FANE
+Mega Man 3 | wiiu/US/FAZE
+Mega Man X | wiiu/US/JBAE
+Mega Man X3 | wiiu/US/JCPE
+Mercenaries 2: World in Flames | ps3/US/BCUS90142
+Micro Machines V4 | ds/US/AMWE
+Monopoly (1995) | ps3/US/BLUS30213
+Monsters vs. Aliens | wii/US/RVZE52
+Mortal Kombat | ps3/US/BLUS30522
+Moto Extreme | ds/US/KOXE
+Mr. Bean | ds/EN/YMRP
+Mr. Driller 2 | wiiu/US/PAME
+Musou Orochi Z | ps3/JA/BLJM60139
+My Horse & Me 2 | wii/EN/RX2P70
+Mystical Ninja Starring Goemon | 3ds/US/RBRE
+N | ds/US/YNXE
+NBA Live 08 | ps3/US/BLUS30060
+Need for Speed: Carbon | ps3/US/BLUS30016
+Need for Speed: Most Wanted | ps3/US/BLUS31010
+Need for Speed: ProStreet | ps3/US/BLUS30066
+Need for Speed: The Run | 3ds/US/ANSE
+Need for Speed: Underground 2 | ds/US/AUGE
+NFL Blitz | ps3/US/BLUS30775
+NHL 09 | ps3/US/BLUS30168
+Open Season | wii/US/ROPE41
+Over the Hedge | ds/US/AH5E
+Overboard! | switch/US/A4BZA
+Pac-Man World 3 | ds/US/APWE
+PDC World Championship Darts | wii/US/RPDEGN
+PDC World Championship Darts 2008 | wii/EN/RPDPGN
+Petz Horse Club | wii/US/R2HE41
+Petz Horsez 2 (2007) | wii/US/RHZE41
+Petz Sports | wii/US/RG8E41
+PokéPark 2: Wonders Beyond | wii/US/S2LE01
+PokéPark Wii: Pikachu's Adventure | wiiu/US/VAJE
+Power Rangers: Super Legends | ds/US/YPRE
+Prince of Persia | 3ds/EN/QAGP
+Prison Break: The Conspiracy | ps3/US/BLUS30467
+Pro Evolution Soccer 2008 | ps3/EN/BLES00100
+Pro Evolution Soccer 6 | ds/EN/AWEP
+Puyo Puyo Fever | ds/JA/APYJ
+Rabbids Go Home | wii/US/RGWE41
+Ratatouille | wii/US/RLWE78
+Rayman | 3ds/US/QALE
+Rayman Raving Rabbids 2 | wii/US/RY2E41
+Reader Rabbit Preschool | wii/US/SR9EHG
+Reader Rabbit: 1st Grade | wii/US/SR6EHG
+Reader Rabbit: 2nd Grade | wii/US/SR7EHG
+Rebel Raiders: Operation Nighthawk | wii/US/RVREFS
+Remington Super Slam Hunting: Africa | wii/US/SS7EFP
+Remington Super Slam Hunting: Alaska | wii/US/SRKEFP
+Resident Evil 4 | switch/US/AQ78B
+Resident Evil: The Umbrella Chronicles | wiiu/US/VBWE
+Robots | ds/US/ARBE
+Rockstar Games presents Table Tennis | wii/US/RT3E54
+Rugby League Live | ps3/EN/BLES00777
+SBK X: Superbike World Championship | ps3/US/BLUS30683
+SBK-09: Superbike World Championship | ps3/US/BLUS30519
+Scarface: The World Is Yours | wii/US/RSCE7D
+Scooby-Doo! and the Spooky Swamp | wii/US/SJ2EWR
+Scooby-Doo! First Frights | wii/US/RQNEWR
+Shaun White Skateboarding | ps3/US/BLUS30303
+Shikigami no Shiro III | wii/JA/RS4JJF
+Shrek SuperSlam | ds/US/AS3E
+Shrek the Third | wii/US/RSKE52
+Skylanders: Spyro's Adventure | wiiu/JA/AS7JGD
+Solitaire | wiiu/US/BT7E
+Solitaire (XP) | wiiu/US/BT7E
+Sonic R | wii/US/DSRE8P
+Sonic R (2004) | wii/US/DSRE8P
+Sonic the Hedgehog (mobile decompilation) | 3ds/US/GATE
+Sonic the Hedgehog 2 (mobile decompilation) | 3ds/US/GAUE
+Space Chimps | wii/US/RP9ERS
+Spider-Man 3 | ps3/US/BLUS30030
+Spider-Man: Friend or Foe | wii/US/RFOE52
+Spider-Man: Web of Shadows | ps3/US/BLUS30218
+Splatterhouse | ps3/US/BLUS30335
+Spy Hunter (2003) | 3ds/US/AHEE
+Star Fox 64 (Starship) | wiiu/US/NAJE
+Street Fighter Alpha 2 | wiiu/US/JCGE
+Super Mario 64 (Coop Deluxe) | wiiu/US/NABE
+Super Mario 64 (Ghostship) | wiiu/US/NABE
+Super Mario 64 (sm64ex) | wiiu/US/NABE
+Super Mario World | wiiu/US/JAAE
+Superstars V8: Next Challenge | ps3/EN/BLES00771
+Surf's Up | ps3/US/BLUS30046
+Syndicate | ps3/US/BLUS30804
+Syndicate (2012) | ps3/US/BLUS30804
+Tank Battles | ds/EN/AKBP
+Teenage Mutant Ninja Turtles | 3ds/US/ANYE
+Teenage Mutant Ninja Turtles (2003) | 3ds/US/ANYE
+Tetris (AcademySoft) | 3ds/EN/ATLP
+The Ant Bully | wii/US/RI3E5D
+The Chronicles of Narnia: The Lion, the Witch and the Wardrobe | ds/US/A2WE
+The Incredibles: Rise of the Underminer | ds/US/AICE
+The Legend of Zelda: A Link to the Past | wiiu/US/JADE
+The Legend of Zelda: Majora's Mask (2 Ship 2 Harkinian) | wiiu/US/NANE
+The Legend of Zelda: Majora's Mask (Zelda 64: Recompiled) | wiiu/US/NANE
+The Legend of Zelda: Ocarina of Time (Ship of Harkinian) | wiiu/US/NADE
+The Legend of Zelda: Twilight Princess (Dusklight) | wii/US/RZDE01
+The Lord of the Rings: Conquest | ps3/US/BLUS30226
+The Settlers | ds/US/AUZE
+The Sims 2 | ds/US/ASJE
+The Spiderwick Chronicles | wii/US/R48E7D
+The Tale of Despereaux | wii/US/RXRERS
+The Treasures of Montezuma | ds/US/BTQE
+The Water Horse: Legend of the Deep | ds/EN/YWHP
+Theme Park | ds/US/A8QE
+Tiger Woods PGA Tour 12 | ps3/US/BCUS98374
+TrackMania (2003) | wii/EN/R6RPHH
+Transformers: Revenge of the Fallen | ps3/US/BLUS30297
+Transformers: The Game | ps3/US/BLUS30047
+Turok (2008) | ps3/US/BLUS30104
+Twisted Metal | ps3/US/BCUS98106
+Ultimate Duck Hunting | wii/US/RS2E20
+Ultimate Spider-Man | ds/US/AUSE
+UP | ps3/EN/BLES00543
+Virtua Tennis 3 | ps3/US/BLUS30021
+Wedding Dash | ds/US/C5WE
+Where's Waldo? The Fantastic Journey | wii/US/SLWE41
+Wildfire (2004) | switch/US/AYDCA
+WRC 2: FIA World Rally Championship | ps3/EN/BLES01442
+WRC 3: FIA World Rally Championship | ps3/US/BLUS31168
+WRC: FIA World Rally Championship | 3ds/EN/BWRP
+WSC Real 09: World Snooker Championship | ps3/EN/BLES00290
+X-Men Origins: Wolverine - Uncaged Edition | ps3/US/BLUS30268
+Yamaha Supercross | wii/US/RYXE20
+Zoo Tycoon 2 | ds/JA/YZTJ
