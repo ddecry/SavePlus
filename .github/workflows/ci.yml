@@ -39,5 +39,3 @@ jobs:
         with:
           tool: cargo-audit
       - run: cargo audit
-      - run: cargo audit
-        working-directory: server/vm

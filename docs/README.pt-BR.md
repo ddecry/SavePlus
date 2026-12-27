@@ -82,7 +82,7 @@ Em *Configurações → Onde salvar*, escolha Google Drive, OneDrive ou Dropbox.
 - Dá para desconectar ou trocar a qualquer momento. Nada é apagado.
 - Dois computadores podem usar a mesma nuvem. Nenhum apaga os backups automáticos do outro ao abrir espaço para novos.
 
-Nesta versão não há conta nem servidor do SavePlus. A pasta [`server/`](../server) tem o código de um servidor opcional, que você mesmo pode hospedar.
+Não há conta nem servidor do SavePlus.
 
 ## Segurança e privacidade
 

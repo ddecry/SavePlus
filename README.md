@@ -82,7 +82,7 @@ Go to *Settings → Where to store* and choose Google Drive, OneDrive or Dropbox
 - You can disconnect or change it at any time. Nothing is deleted.
 - Two computers can share the same cloud. Neither one deletes the automatic backups of the other when it makes room for new ones.
 
-There is no SavePlus account and no SavePlus server in this version. The [`server/`](server) folder holds the code of an optional one that you can host yourself.
+There is no SavePlus account and no SavePlus server.
 
 ## Security and privacy
 
@@ -123,7 +123,6 @@ cargo run --release
 | [`src/app`](src/app) | the interface |
 | [`assets`](assets) | databases, translations, fonts and icons |
 | [`scripts`](scripts) | rebuild the databases, make and sign the packages |
-| [`server`](server) | optional cloud server |
 | [`tests`](tests) | tests |
 | [`docs`](docs) | contribution guide, security policy and the Portuguese README |
 

@@ -40,7 +40,7 @@ By contributing, you agree that your work is licensed under the GPL-3.0.
 | `launcher.rs` | opens a game |
 | `updates.rs` | signed updates |
 | `discord.rs`, `bug_report.rs` | Discord activity and links to report a problem |
-| `cloud.rs`, `cloud_space.rs`, `uploads.rs`, `vault.rs` | optional server, upload queue and system vault |
+| `cloud.rs`, `cloud_space.rs`, `uploads.rs`, `vault.rs` | server sync, off in the public packages, and the system vault |
 | `covers.rs` | downloads and stores covers |
 | `config.rs`, `translations.rs` | settings, cloud folders and languages |
 

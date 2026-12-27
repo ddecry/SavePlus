@@ -10,7 +10,7 @@
 # formats, and SavePlus.zip is already the Windows one.
 # The output folder can't have an earlier package of the same system.
 #
-# Public packages carry no server address. To connect the app to your own server, give its address in NUVEM_ENDERECO.
+# Public packages carry no server address. To build one that syncs with a server, give its address in NUVEM_ENDERECO.
 # Packages are not signed here; see sign.sh.
 set -euo pipefail
 

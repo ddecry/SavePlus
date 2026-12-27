@@ -5,7 +5,7 @@
 # assets/update-key.pub. The private key and its password never leave that machine or go to GitHub, and need a safe copy:
 # without them, people who already have the app stop receiving new versions.
 #
-# Usage, typing the password in the terminal:
+# Usage, typing the password in the terminal if the key has one:
 #   scripts/sign.sh 1.0.1 folder-with-the-zips                   signs the packages found in the folder
 #   scripts/sign.sh --new-password 1.0.1 folder-with-the-zips    first sets or changes the password of the key
 # Then attach the .minisig files to the release on GitHub.
@@ -58,6 +58,9 @@ if [ -n "$new_password" ]; then
         echo "the key still has no password" >&2
         exit 1
     fi
+elif minisign -S -s "$private_key" -x /dev/null -m assets/name.txt </dev/null >/dev/null 2>&1; then
+    # This key has no password.
+    password=
 else
     ask "Password: "
     password=$REPLY

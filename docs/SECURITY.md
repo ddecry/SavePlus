@@ -32,7 +32,3 @@ Connections use HTTPS. Dependencies are pinned in `Cargo.lock` and checked again
 ```sh
 minisign -Vm SavePlus.zip -p assets/update-key.pub
 ```
-
-## The optional server
-
-The public packages contain no server address, and there is no public SavePlus server. The [`server/`](../server) folder has the code of one that you can host yourself. If you use a server, uploads go over HTTPS, but there is **no end-to-end encryption**: whoever runs the server can technically access the saves stored in it. Its protections and limits are in [its own page](../server/SECURITY.md).
