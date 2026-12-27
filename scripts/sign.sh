@@ -8,7 +8,8 @@
 # Usage, typing the password in the terminal if the key has one:
 #   scripts/sign.sh 1.0.1 folder-with-the-zips                   signs the packages found in the folder
 #   scripts/sign.sh --new-password 1.0.1 folder-with-the-zips    first sets or changes the password of the key
-# Then attach the .minisig files to the release on GitHub.
+# The signatures go to signatures/<version>/ in this repository, where the app looks for them. Commit and push them to
+# main before publishing the release.
 set -euo pipefail
 
 new_password=
@@ -65,10 +66,13 @@ else
     password=$REPLY
 fi
 
+signatures="signatures/$version"
+mkdir -p "$signatures"
 for item in "${systems[@]}"; do
     system=${item%%=*} package=${item#*=}
+    signature="$signatures/$(basename "$package").minisig"
     # The app only accepts this comment, with the right version and system.
-    printf '%s\n' "$password" | quiet minisign -S -s "$private_key" -x "$package.minisig" -t "$name $version $system" -m "$package"
-    minisign -V -q -p "$public_key" -x "$package.minisig" -m "$package"
+    printf '%s\n' "$password" | quiet minisign -S -s "$private_key" -x "$signature" -t "$name $version $system" -m "$package"
+    minisign -V -q -p "$public_key" -x "$signature" -m "$package"
     echo "Signed: $(basename "$package")"
 done

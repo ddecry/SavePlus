@@ -28,7 +28,7 @@ https://github.com/user-attachments/assets/4ddacd2f-f610-48d0-83dc-3c6a18daad34
 | **macOS** 11 or later, Apple silicon and Intel | [SavePlus-macOS.zip](https://github.com/ddecry/SavePlus/releases/download/v0.0.1/SavePlus-macOS.zip) | Unzip and drag `SavePlus.app` to Applications |
 | **Linux** x86-64, glibc 2.35 or later, OpenSSL 3 | [SavePlus-Linux.zip](https://github.com/ddecry/SavePlus/releases/download/v0.0.1/SavePlus-Linux.zip) | Unzip and open `SavePlus` |
 
-You only need to download it once: the app updates itself. Checksums and `.minisig` signatures are on the [release page](https://github.com/ddecry/SavePlus/releases/tag/v0.0.1).
+You only need to download it once: the app updates itself. The [release page](https://github.com/ddecry/SavePlus/releases/tag/v0.0.1) shows the SHA-256 of each file, and the signatures are in [`signatures/`](signatures).
 
 > [!NOTE]
 > This is the first public version. Keep a copy of the saves you can't lose, and please [report what goes wrong](https://github.com/ddecry/SavePlus/issues/new/choose).
@@ -40,8 +40,8 @@ You only need to download it once: the app updates itself. Checksums and `.minis
 
 The app has no paid Microsoft or Apple code-signing certificate yet, so Windows SmartScreen, Windows Defender heuristic/machine-learning scanners (such as `Wacatac.B!ml`), or macOS Gatekeeper may flag a newly published build as unrecognized.
 
-- **Official builds are compiled directly from this public repository on GitHub Actions** (native MSVC on `windows-latest`, universal ARM+Intel on `macos-latest`, Ubuntu on `ubuntu-22.04`) and include verifiable `SHA256SUMS.txt`, `.minisig` signatures and GitHub Build Provenance Attestations.
-- **Windows:** on the SmartScreen notice, choose *More info*, then *Run anyway*. Always verify the SHA-256 hash against `SHA256SUMS.txt` first.
+- **Official builds are compiled directly from this public repository on GitHub Actions** (native MSVC on `windows-latest`, universal ARM+Intel on `macos-latest`, Ubuntu on `ubuntu-22.04`) and have signatures and GitHub Build Provenance Attestations you can check.
+- **Windows:** on the SmartScreen notice, choose *More info*, then *Run anyway*. Before that, check that the file's SHA-256 matches the one on the release page.
 - **macOS:** try to open it once, then go to *System Settings → Privacy & Security* and choose *Open Anyway*.
 
 Only download SavePlus from this official GitHub repository. If you prefer not to trust a prebuilt binary, [build it yourself](#build-from-source).
