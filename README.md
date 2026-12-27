@@ -28,7 +28,7 @@ https://github.com/user-attachments/assets/4ddacd2f-f610-48d0-83dc-3c6a18daad34
 | **macOS** 11 or later, Apple silicon and Intel | [SavePlus-macOS.zip](https://github.com/ddecry/SavePlus/releases/download/v0.0.1/SavePlus-macOS.zip) | Unzip and drag `SavePlus.app` to Applications |
 | **Linux** x86-64, glibc 2.35 or later, OpenSSL 3 | [SavePlus-Linux.zip](https://github.com/ddecry/SavePlus/releases/download/v0.0.1/SavePlus-Linux.zip) | Unzip and open `SavePlus` |
 
-You only need to download it once: the app updates itself. The [release page](https://github.com/ddecry/SavePlus/releases/tag/v0.0.1) shows the SHA-256 of each file, and the signatures are in [`signatures/`](signatures).
+The app tells you when a new version is out and opens its page, where you download it. The [release page](https://github.com/ddecry/SavePlus/releases/tag/v0.0.1) shows the SHA-256 of each file, and the signatures are in [`signatures/`](signatures).
 
 > [!NOTE]
 > This is the first public version. Keep a copy of the saves you can't lose, and please [report what goes wrong](https://github.com/ddecry/SavePlus/issues/new/choose).
